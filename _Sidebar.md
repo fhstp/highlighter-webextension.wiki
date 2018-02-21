@@ -1,2 +1,2 @@
-Navigation
+Table of Contents:
 * Test
