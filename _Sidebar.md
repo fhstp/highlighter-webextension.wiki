@@ -1,2 +1,2 @@
 ## Table of Contents:
-* Test
+* ### [How to Git](https://github.com/fhstp/contractvis-text-analysis-survey/wiki/How-To-Git)
