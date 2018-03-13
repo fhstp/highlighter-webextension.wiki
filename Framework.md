@@ -8,16 +8,6 @@ There are numerous other great websites and tutorials available that help you di
 
 > Wiki Page by: [doomsayer2](https://www.fhstp.ac.at/de/uber-uns/mitarbeiter-innen-a-z/grassinger-florian-gregor)
 
-### Navigation:
-
-Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
---- | --- | ---
-1:  | 2:  | 3:
-4:  | 5:  | 6:
-7:  | 8:  | 9:
-10:  | 11:  | 12:
-13:  | 14:  | 15:
-16:  | 17:  | 18:
-19:  | 20:  | 21:
-22:  | 23:  | 24:
-25:  | 26:  | 27:
+## Links:
+Url | Purpose 
+--- | --- 
