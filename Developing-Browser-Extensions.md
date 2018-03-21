@@ -26,3 +26,37 @@ While this frontend part is important for the user, the backend part is more imp
   * Read the page’s local storage and even expand it with permissions to unlimited storage
 * **Event page** (background script) – a page that runs in the background, that is developed either as and HTML page or as a single JavaScript file. It has full access to the Chrome extension API. It is typically used to receive the requests and send replies to other extension elements. External requests (eg. to external APIs or servers like HTTP) should be executed there.
 * **Extension/popup page script** – a JavaScript file referenced by the HTML page hosted by the extension. It has full access to Chrome extension API.
+
+## Configuration aka Manifest
+The configuration and all permissions needed, of our extension, needs to be defined in a special `manifest.json` file. In this file, we can define the different parts of our extension. It also allows us to specify what kind of premissions our extension requests. Below an example manifest structure:
+```json
+{
+    "manifest_version": 1,
+    "name": "Simple Extension",
+    "version": "1.0.0",
+    "permissions": [ "tabs", "activeTab" ],
+    "content_scripts": [
+      {
+        "matches": [ "http*://*/*" ],
+        "js": [ "content-script.js" ]
+      }
+    ],
+    "background": {
+      "page": "index.html#/event-page",
+      "persistent": false
+    },
+    "browser_action": {
+      "default_title": "Show Popup",
+      "default_popup": "index.html#/popup"
+    },
+    "default_icon": {
+      "19": "button/geo-19.png",
+      "38": "button/geo-38.png"
+    },
+    "content_security_policy": "script-src 'self' 'unsafe-eval'; object-src 'self'"
+  }
+```
+
+Of course there are numerous options for the configuration of such a manifest file and further attributes. All available keys and another example can be viewed here: [Manifest.Json](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json)<br/>
+However, some in this example need further clarification maybe, which should be given here now:
+
