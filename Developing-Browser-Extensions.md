@@ -58,5 +58,22 @@ The configuration and all permissions needed, of our extension, needs to be defi
 ```
 
 Of course there are numerous options for the configuration of such a manifest file and further attributes. All available keys and another example can be viewed here: [Manifest.Json](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json)<br/>
-However, some in this example need further clarification maybe, which should be given here now:
+However, some options in this example need further clarification maybe, which should be given here now:
+* Most of the extensions need to have some permissions for access. In the example above we want to be able to open new browser tabs and access currently-opened ones. That’s why we have to define a `tabs` and an `activeTab` permission request.
+* It is important to define the `matches` parameter for content script node, which will allow us to limit the number of pages the content script get's added.
+* The `persistent` parameter of background script determines if we need our background script or page continuously. By setting this parameter to `false` the script will be deactivated when not needed (eg. when the extension is not in use at the moment).
+* The `content_security_policy` key is necessary in order to run compiled JavaScript files from Angular.
 
+## Local testing
+Normally, extensions are made available in the Extensions Store of either Chrome or Firefox for example. As we don't want to publish an unfished extension, we have to upload it locally. Once we have our manifest file, we can test how it is working locally by turning the developer-mode on in the Chrome://extensions browser page. Having done that, the browser allows us to install the extension by pointing to the location on our computer.
+Because we point the path to the location where the manifest file is stored, our extension gets installed and an ID assigned. We can use it to navigate to HTML pages that are included with the extensi. The browsers or at least chrome is hosting its files. As an example, to open the `popup.html` page we need to go to the following address:
+```
+Chrome-extension://[extension-id]/popup.html
+```
+JavaScript and CSS files can be referenced in HTML files by relative paths, like this:
+```html
+<link rel="stylesheet" type="text/CSS" href="style.css">
+<script type="text/javascript" src="event-page.js"></script>
+```
+
+## Working with Angular now
