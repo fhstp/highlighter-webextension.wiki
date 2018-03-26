@@ -77,3 +77,46 @@ JavaScript and CSS files can be referenced in HTML files by relative paths, like
 ```
 
 ## Working with Angular now
+As there is no out of the box support for Angular and browser extensions, we have to transcode them from typescript to javascript. Which is anway done by Angular, so we can use it. First of all we create our project normally as usual with `ng create [projectname]`.
+<br/>
+After building the project, the resulting files can be found normally in the **dist** folder, where also our **manifest** file should be located. However, it's not a good idea to place it there from start, as the CLI replaces the whole folder everytime we build it. So we move the manifest file to our **src** folder and enter it in the `angular-cli.json` at the `assets` key in order to bundle it with the other files:
+```json
+// ...
+"assets": [
+  "assets",
+  "favicon.ico",
+  "manifest.json"
+],
+// ...
+```
+
+### Building essential Components
+As Angular CLI is focused on building single-page applications, it produces a single HTML file, which is our start page in the extension. We can make use of routing in order to dynamically change the content on the page or popup as it's called, depending on the user interactions. First we need to setup some components, so we type the following commands in order to generate them:
+```console
+ng g c homepage
+ng g c event-page
+ng g c popup
+```
+In our `app-routing.module.ts` we need to include the `useHash` setting if we want to route. The setting for the router module enables routing in old-fashioned way, using the # sign. So we can open our popup html the following way:
+```
+chrome-extension://[extension-id]/index.html#/popup
+```
+This is necessary as we have ot use the same method in the manifest file we include in the **src** folder.
+
+### Working with Chrome API
+Now we have the basic setup for the project and need to install the Chrome extensions API in order to use the typings, by performing the following command: `npm install @types/chrome --save-dev`
+<br/>
+A good idea, though not needed directly will be to add the configuration to the `types` property of the `tsconfig.app.json`.
+<br/>
+In order to let particular pieces of the extension we develop, communicate with each other, we need a kind of messaging system. Luckily Chrome Extensions API offers three messaging methods:
+* **Chrome.tabs.connect** - Opens a communication path to the selected browser tab and allow it to send the message:
+  * Communicate with single extension elements
+  * Declare Method to handle incoming Response Events
+* **Chrome.tabs.sendMessage** - Sends the message to the selected browser tab, e.g. the currently active one:
+  * Send message within currently executed extension (default behavior).
+  * Define an ID of the extension
+  * Define a method to handle an incoming response event
+* **Chrome.runtime.sendMessage** - Sends a message that can be received by any part of the extension, e.g. content script, event page. The characteristics are similar to the `tabs` method above.
+
+
+
