@@ -117,6 +117,34 @@ In order to let particular pieces of the extension we develop, communicate with 
   * Define an ID of the extension
   * Define a method to handle an incoming response event
 * **Chrome.runtime.sendMessage** - Sends a message that can be received by any part of the extension, e.g. content script, event page. The characteristics are similar to the `tabs` method above.
+<br/>
+Once a message is sent it can be retrieved of course by another part of the extension. The API provides the following two methods for receiving messages:
+* **Chrome.runtime.onConnect** - Here we can define a listener for messages, that were sent, through the `tabs` method. Typically used in a content script, that is used in some tabs.
+* **Chrome.runtime.onMessage** - Here we can define a listener, that receives messages sent through `tabs.sendMessage` and `runtime.sendMessage` methods. It can be implemented in any part of the extension.
+
+### Angular CLI and content scripts
+The problem of a content script is, that it must be developed as a JavaScript file, whereas the Angular app assets need to be bootstrapped by an HTML tag. Unfortunately, Angular CLI doesn’t provide a way to easily build selected TypeScript files to separate out the JavaScript assets. The other options however are:
+1. We can develop a content script as a JavaScript source file and add it to assets node in `.angular-cli.json`
+2. We can develop it as single TypeScript source file without internal modules dependencies and add it to scripts node in `.angular-cli.json`. It will be bundeled to the later bundle.
+3. Develop it normally and compile it using a third party tool, like gulp.
+
+The options 1. and 2. are fine if the content script, doesn't include any complex logic, otherwise the 3. options is better. We will perform the third option in the next step.
+
+### Content scripts with Gulp
+First you need to install Gulp locally in the project:
+```console
+npm install gulp --save-dev
+```
+Furthermore, we need the following packages:
+* gulp-typescript - `npm i gulp-typescript`
+* gulp-sourcemaps - `npm i gulp-sourcemaps`
+* gulp-uglify - `npm i gulp-uglify`
+* browserify - `npm i browserify`
+* vinyl-source-stream - `npm i vinyl-source-stream`
+* vinyl-buffer - `npm i vinyl-buffer`
+
+We should install them only as _Dev Dependencies_.
+
 
 
 
