@@ -143,8 +143,37 @@ Furthermore, we need the following packages:
 * vinyl-source-stream - `npm i vinyl-source-stream`
 * vinyl-buffer - `npm i vinyl-buffer`
 
-We should install them only as _Dev Dependencies_.
+We should install them only as _Dev Dependencies_. The next step is to define a `gulpfile.js` where we write all the tasks we want to perform. For `hot` reloading another method needs to be found at the moment.
+The default tasks consist of 2 sub tasks that are chained: 
+* One performs the `ng build` command; 
+* The other builds the minified content script to `dist/content-script.js` file.
 
-
-
-
+### Add the mainfest
+Now we can add the `manifest.json` file to the `src` folder of our project. We just create it there and pouplate it with the important parameters. Example given here:
+```json
+{
+    "manifest_version": 2,
+    "name": "Example Expansion Chrome",
+    "version": "1.0.0",
+    "permissions": [ "tabs", "activeTab" ],
+    "background": {
+      "page": "index.html#/event-page",
+      "persistent": false
+    },
+    "content_scripts": [
+        {
+            "matches": ["*://*/*"],
+            "js": ["content-script.js"]
+        }
+    ],
+    "browser_action": {
+      "default_title": "Open Popup!",
+      "default_popup": "index.html#/popup"
+    },
+    "icons": {
+      "19": "assets/Icon-19.png",
+      "38": "assets/Icon-38.png"
+    },
+    "content_security_policy": "script-src 'self' 'unsafe-eval'; object-src 'self'"
+  }
+```
