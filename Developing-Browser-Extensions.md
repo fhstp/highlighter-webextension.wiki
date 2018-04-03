@@ -177,3 +177,11 @@ Now we can add the `manifest.json` file to the `src` folder of our project. We j
     "content_security_policy": "script-src 'self' 'unsafe-eval'; object-src 'self'"
   }
 ```
+Of course we have to register the `manifest.json` in the `angular-cli.json` in order to pack it with the **dist** folder. Therefore, we add it to the `assets` option:
+```json
+      "assets": [
+        "assets",
+        "favicon.ico",
+        "manifest.json"
+      ],
+```
