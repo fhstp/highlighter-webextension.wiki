@@ -9,6 +9,10 @@ The purpose of this page is to collect all useful and helpful infromations for t
 <br/>
 <br/>
 
+# Creating a Web Extension with Angular
+A general introduction to the process of creating a Web Extension with Angluar is given in the following article, which highlights the key aspects of the development process. The most important fact here is, that we can use the **WebExtensionsAPI** to develop browser extensions that are cross browser compatible:
+[https://cito.github.io/blog/web-ext-with-angular/](https://cito.github.io/blog/web-ext-with-angular/)
+
 # Creating a Chrome Extension with Angular
 ## Basics
 It seems to be difficult to create a browser extension with Angular, however, it compiles anyway to plain js. The advantage is that we gain the modularity of Angular and the object-oriented programming experience with strong typechecks of Typescript.
