@@ -1,4 +1,4 @@
-# Welcome to the contractvis-text-analysis-survey wiki!
+# Welcome to the highlighter-webextension wiki!
 
 ***
 
