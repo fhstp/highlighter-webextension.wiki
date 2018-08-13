@@ -6,7 +6,7 @@ The wiki consists of several part. It will guide you from the beginning, "how to
 The wiki is sperated into several sub sites which can be accesed on the right navigation bar or throught he following links:
 * [Get Started]()
 * [Framework]()
-* [How to Git]()
+* [How to Git](https://github.com/fhstp/highlighter-webextension/wiki/How-To-Git)
 * [Libraries and Features]()
 * [More...]()
 
